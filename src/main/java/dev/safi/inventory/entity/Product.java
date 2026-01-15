@@ -2,10 +2,7 @@ package dev.safi.inventory.entity;
 
 import dev.safi.inventory.enums.ProductStatus;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -32,6 +29,7 @@ public class Product {
     private String sku;
 
     @NotNull(message = "Price must not be null")
+    @Positive(message = "Price must be a positive number")
     private Double price;
 
     @NotNull(message = "Quantity must not be null")
